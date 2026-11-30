@@ -1,4 +1,4 @@
-# Cheeeeting
+# Can't see
 
 A personal AI overlay for Windows. It sees your screen and hears your call, and Claude answers in a small always-on-top window that screen sharing and recordings don't capture.
 

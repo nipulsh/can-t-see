@@ -4,7 +4,7 @@ import {
   DEFAULT_HOTKEYS,
   MAX_QUESTION_LENGTH,
   QUICK_QUESTIONS,
-  type CheeeetingApi,
+  type CantSeeApi,
   type HotkeyAction,
   type PublicSettings,
   type TranscriberStatus,
@@ -20,7 +20,7 @@ import { useListening } from './state/use-listening';
 
 declare global {
   interface Window {
-    cheeeeting: CheeeetingApi;
+    cantsee: CantSeeApi;
   }
 }
 
@@ -45,10 +45,10 @@ function transcriberMessage(state: TranscriberStatus): string | null {
 }
 
 export function App({
-  api = window.cheeeeting,
+  api = window.cantsee,
   startAudio = startAudioCapture,
 }: {
-  api?: CheeeetingApi;
+  api?: CantSeeApi;
   startAudio?: StartAudioCapture;
 }) {
   const [state, dispatch] = useReducer(answerReducer, initialAnswerState);
@@ -129,8 +129,8 @@ export function App({
   // (capturing computer audio requires one).
   useEffect(() => {
     const onToggle = () => toggleRef.current();
-    window.addEventListener('cheeeeting:toggle-listening', onToggle);
-    return () => window.removeEventListener('cheeeeting:toggle-listening', onToggle);
+    window.addEventListener('cantsee:toggle-listening', onToggle);
+    return () => window.removeEventListener('cantsee:toggle-listening', onToggle);
   }, []);
 
   const busy = isBusy(state);

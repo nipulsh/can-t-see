@@ -1,4 +1,4 @@
-# Can't see
+# can't see
 
 A personal AI overlay for Windows. It sees your screen and hears your call, and Claude answers in a small always-on-top window that screen sharing and recordings don't capture.
 
@@ -14,10 +14,10 @@ A personal AI overlay for Windows. It sees your screen and hears your call, and 
 
 ```powershell
 npm install
-npm run dist        # builds dist\Cheeeeting Setup 1.0.0.exe
+npm run dist        # builds dist\can't see Setup 1.0.0.exe
 ```
 
-Run the installer. It isn't code-signed, so Windows SmartScreen shows "Windows protected your PC". Click **More info → Run anyway**. After installing, Cheeeeting starts and sits in the system tray.
+Run the installer. It isn't code-signed, so Windows SmartScreen shows "Windows protected your PC". Click **More info → Run anyway**. After installing, can't see starts and sits in the system tray.
 
 For development: `npm run dev`.
 
@@ -41,7 +41,7 @@ For development: `npm run dev`.
 | `Ctrl+Alt+Backspace` | Stop the current answer |
 | `Ctrl+Alt+Arrows` | Move the overlay |
 
-To change a hotkey, edit `%APPDATA%\Cheeeeting\settings.json` and restart the app:
+To change a hotkey, edit `%APPDATA%\can't see\settings.json` and restart the app:
 
 ```json
 { "hotkeys": { "toggleListening": "Control+Shift+L" } }
@@ -57,7 +57,7 @@ The tray icon menu has Show/Hide, Start/Stop listening, New chat, Open sessions 
 - **Microphone / Computer audio**: which sources to transcribe.
 - **Spoken language**: Automatic (Hindi or English, default), English, or Hindi. Anything other than English automatically uses a multilingual model (`small`).
 - **Speech model**: English-only (fast), or multilingual: `base` (rough Hindi), `small` (recommended for Hindi), `large-v3-turbo` (best Hindi, about 900 MB, slow on CPU).
-- **Save sessions**: writes `%APPDATA%\Cheeeeting\sessions\<date>.md`. These files are plain text.
+- **Save sessions**: writes `%APPDATA%\can't see\sessions\<date>.md`. These files are plain text.
 - **Start with Windows**: installed app only.
 
 ## How it works

@@ -1,10 +1,10 @@
 {
-  "name": "cheeeeting",
-  "productName": "Cheeeeting",
+  "name": "can-t-see",
+  "productName": "can't see",
   "version": "1.0.0",
   "private": true,
   "description": "Personal AI overlay: screenshot your screen, transcribe the call locally, ask Claude, and read the answer in a window that screen sharing can't see.",
-  "author": "Cheeeeting",
+  "author": "can't see",
   "main": "out/main/index.js",
   "scripts": {
     "dev": "electron-vite dev",
@@ -17,7 +17,7 @@
     "test:unit": "vitest run --project unit",
     "test:integration": "vitest run --project integration && npm run test:e2e",
     "test:e2e": "electron-vite build && playwright test",
-    "test:packaged": "npm run dist && set CHEEEETING_TEST_PACKAGED=1&& playwright test tests/e2e/packaged.spec.ts"
+    "test:packaged": "npm run dist && set CANTSEE_TEST_PACKAGED=1&& playwright test tests/e2e/packaged.spec.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",
@@ -46,8 +46,8 @@
     "vitest": "^5.1.2"
   },
   "build": {
-    "appId": "app.cheeeeting.overlay",
-    "productName": "Cheeeeting",
+    "appId": "app.cantsee.overlay",
+    "productName": "can't see",
     "directories": {
       "output": "dist",
       "buildResources": "resources"
@@ -84,7 +84,7 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Cheeeeting",
+      "shortcutName": "can't see",
       "runAfterFinish": true
     }
   }

@@ -1,8 +1,8 @@
 import { contextBridge, ipcRenderer, type IpcRendererEvent } from 'electron';
-import { IPC, type AppEvent, type CheeeetingApi } from '../shared/types';
+import { IPC, type AppEvent, type CantSeeApi } from '../shared/types';
 
 // The renderer gets these functions and nothing else: no ipcRenderer, no Node.
-const api: CheeeetingApi = {
+const api: CantSeeApi = {
   ask: (question) => ipcRenderer.invoke(IPC.ask, { question }),
   summarize: () => ipcRenderer.invoke(IPC.summarize),
   cancel: () => ipcRenderer.invoke(IPC.cancel),
@@ -28,4 +28,4 @@ const api: CheeeetingApi = {
   },
 };
 
-contextBridge.exposeInMainWorld('cheeeeting', api);
+contextBridge.exposeInMainWorld('cantsee', api);

@@ -1,7 +1,7 @@
 // Contract shared by the main process, the preload bridge and the renderer.
 // Keep this file free of Node or DOM imports: it is bundled into all three.
 
-export const APP_NAME = 'Cheeeeting';
+export const APP_NAME = "can't see";
 
 export const EFFORTS = ['low', 'medium', 'high'] as const;
 export type Effort = (typeof EFFORTS)[number];
@@ -215,8 +215,8 @@ export type AppEvent =
   /** A link in an answer was clicked. Asked inside the overlay: native dialogs show up in screen shares. */
   | { type: 'confirm-link'; id: number; url: string };
 
-/** The API the preload script exposes on `window.cheeeeting`. */
-export interface CheeeetingApi {
+/** The API the preload script exposes on `window.cantsee`. */
+export interface CantSeeApi {
   ask(question: string): Promise<void>;
   summarize(): Promise<void>;
   cancel(): Promise<void>;

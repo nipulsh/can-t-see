@@ -40,13 +40,13 @@ import { trayMenuTemplate } from './tray';
 
 const isDev = !app.isPackaged;
 // Development and test hooks only. The installed app ignores them.
-if (isDev && process.env.CHEEEETING_USER_DATA) app.setPath('userData', process.env.CHEEEETING_USER_DATA);
+if (isDev && process.env.CANTSEE_USER_DATA) app.setPath('userData', process.env.CANTSEE_USER_DATA);
 const devServerUrl = isDev ? process.env.ELECTRON_RENDERER_URL : undefined;
-const geminiBaseUrl = isDev ? process.env.CHEEEETING_GEMINI_BASE_URL : undefined;
+const geminiBaseUrl = isDev ? process.env.CANTSEE_GEMINI_BASE_URL : undefined;
 
 const rendererFile = join(__dirname, '../renderer/index.html');
 const resourcesDir = join(__dirname, '../../resources');
-const log = (message: string, detail?: unknown) => console.log(`[cheeeeting] ${message}`, detail ?? '');
+const log = (message: string, detail?: unknown) => console.log(`[cantsee] ${message}`, detail ?? '');
 const isTrustedUrl = (url: string) => isTrustedRendererUrl(url, { devServerUrl, rendererFile });
 
 let win: BrowserWindow | null = null;
@@ -84,7 +84,7 @@ function toggleListening(): void {
   if (!win) return;
   showOverlay();
   void win.webContents
-    .executeJavaScript('window.dispatchEvent(new Event("cheeeeting:toggle-listening"))', true)
+    .executeJavaScript('window.dispatchEvent(new Event("cantsee:toggle-listening"))', true)
     .catch((err) => log('could not toggle listening', err));
 }
 
@@ -115,12 +115,12 @@ function main(): void {
     app.quit();
     return;
   }
-  app.setAppUserModelId('app.cheeeeting.overlay');
+  app.setAppUserModelId('app.cantsee.overlay');
 
   app.whenReady().then(() => {
     const userData = app.getPath('userData');
     const sessionsDir = join(userData, 'sessions');
-    const modelCache = (isDev && process.env.CHEEEETING_MODEL_CACHE) || join(userData, 'models');
+    const modelCache = (isDev && process.env.CANTSEE_MODEL_CACHE) || join(userData, 'models');
 
     configurePermissions(session.defaultSession, isTrustedUrl);
     handleDisplayMediaRequests(session.defaultSession, {

@@ -9,7 +9,7 @@ import {
   TRANSCRIPTION_LANGUAGES,
   TRANSCRIPTION_MODEL_KEYS,
   TRANSCRIPTION_MODELS,
-  type CheeeetingApi,
+  type CantSeeApi,
   type Effort,
   type PublicSettings,
   type Settings,
@@ -45,7 +45,7 @@ function Toggle(props: { id: string; label: string; checked: boolean; onChange(c
 }
 
 export function SettingsPanel(props: {
-  api: CheeeetingApi;
+  api: CantSeeApi;
   settings: PublicSettings;
   onChange(settings: PublicSettings): void;
 }) {

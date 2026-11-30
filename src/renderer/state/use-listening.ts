@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { CheeeetingApi, PublicSettings } from '../../shared/types';
+import type { CantSeeApi, PublicSettings } from '../../shared/types';
 import { describeCaptureError, type AudioCaptureHandle, type StartAudioCapture } from '../audio/capture';
 
 export type ListeningStatus = 'off' | 'starting' | 'on';
 
 /** Owns the microphone/computer-audio capture and keeps the main process informed. */
-export function useListening(api: CheeeetingApi, settings: PublicSettings | null, startAudio: StartAudioCapture) {
+export function useListening(api: CantSeeApi, settings: PublicSettings | null, startAudio: StartAudioCapture) {
   const [status, setStatus] = useState<ListeningStatus>('off');
   const [error, setError] = useState<string | null>(null);
   const [warning, setWarning] = useState<string | null>(null);
